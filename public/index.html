@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Tracker</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <span class="logo">Stock Tracker</span>
+      <button id="refresh-btn" class="btn-icon" title="Refresh watchlist">&#8635;</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Search Panel -->
+    <section class="panel" id="search-panel">
+      <h2>Search Stocks</h2>
+      <div class="search-row">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Symbol or company name (e.g. AAPL, Apple)"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="search-btn" class="btn-primary">Search</button>
+      </div>
+
+      <div id="search-results-wrapper" class="hidden">
+        <p class="section-label">Results</p>
+        <ul id="search-results" class="stock-list"></ul>
+      </div>
+
+      <p id="search-empty" class="empty-msg hidden">No results found.</p>
+    </section>
+
+    <!-- Watchlist Panel -->
+    <section class="panel" id="watchlist-panel">
+      <h2>My Watchlist</h2>
+      <ul id="watchlist" class="stock-list"></ul>
+      <p id="watchlist-empty" class="empty-msg">Your watchlist is empty. Search for stocks above to add them.</p>
+    </section>
+
+    <!-- Status message (transient) -->
+    <div id="status-msg" class="status-msg hidden" role="status"></div>
+  </main>
+
+  <script src="/js/app.js" type="module"></script>
+</body>
+</html>
